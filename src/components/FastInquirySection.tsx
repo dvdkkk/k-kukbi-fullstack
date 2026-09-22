@@ -69,7 +69,7 @@ export const FastInquirySection: React.FC<FastInquirySectionProps> = () => {
                   <div>
                     <span className="text-xs font-bold text-black/70 block">교육방식 & 캠퍼스</span>
                     <p className="text-base sm:text-lg font-extrabold text-black tracking-tight">
-                      100% 오프라인 (서울 관악구 보라매샤르망)
+                      100% 오프라인 (서울 신림)
                     </p>
                   </div>
                 </div>
