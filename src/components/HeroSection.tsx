@@ -2,6 +2,7 @@ import React from 'react';
 import { COURSE_SUMMARY } from '../data/bootcampData';
 import aiChipBg from '../assets/images/ai_chip_original_bg_1785136173674.jpg';
 import { ScrollReveal } from './ScrollReveal';
+import { CONSULTATION_URL, handlePhoneClick } from '../utils/navigation';
 import {
   Sparkles,
   MapPin,
@@ -203,7 +204,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplication, onO
 
             <div className="p-4 rounded-xl bg-[#0a0b0d] border border-[#c5a47e]/20 text-center">
               <span className="text-[11px] text-gray-400 block mb-1">문의 전화</span>
-              <a href="tel:1800-5027" className="text-xl font-black text-[#c5a47e] hover:underline">
+              <a
+                href={CONSULTATION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => handlePhoneClick(e, '1800-5027')}
+                className="text-xl font-black text-[#c5a47e] hover:underline cursor-pointer block"
+                title="문의 전화 1800-5027 (PC: 상담신청 / 모바일: 전화연결)"
+              >
                 1800-5027
               </a>
             </div>

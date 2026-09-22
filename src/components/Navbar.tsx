@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Phone, Calculator, Menu, X, ChevronRight, Award } from 'lucide-react';
 import { KLogoIcon } from './KLogoIcon';
+import { CONSULTATION_URL, handlePhoneClick } from '../utils/navigation';
 
 interface NavbarProps {
   onOpenApplication: () => void;
@@ -74,8 +75,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenApplication, onOpenCalcula
         {/* Desktop Action Buttons */}
         <div className="hidden sm:flex items-center gap-3">
           <a
-            href="tel:1800-5027"
-            className="hidden lg:flex items-center gap-1.5 text-xs font-semibold text-gray-300 hover:text-white px-2 py-2 transition-colors"
+            href={CONSULTATION_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => handlePhoneClick(e, '1800-5027')}
+            className="hidden lg:flex items-center gap-1.5 text-xs font-semibold text-gray-300 hover:text-white px-2 py-2 transition-colors cursor-pointer"
+            title="교육문의 1800-5027 (PC: 상담신청 / 모바일: 전화연결)"
           >
             <Phone className="w-3.5 h-3.5 text-[#c5a47e]" />
             <span>1800-5027</span>
