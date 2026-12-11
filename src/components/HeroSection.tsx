@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { COURSE_SUMMARY } from '../data/bootcampData';
+import { COURSE_SUMMARY, getPageCourseSummary } from '../data/bootcampData';
 import aiChipBg from '../assets/images/ai_chip_original_bg_1785136173674.jpg';
 import { ScrollReveal } from './ScrollReveal';
 import { CONSULTATION_URL, handlePhoneClick } from '../utils/navigation';
@@ -25,11 +25,12 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplication, onOpenCalculator }) => {
-  const [liveSchedule, setLiveSchedule] = useState<string>(COURSE_SUMMARY.duration);
+  const courseSummary = getPageCourseSummary();
+  const [liveSchedule, setLiveSchedule] = useState<string>(courseSummary.duration);
 
   useEffect(() => {
     let isMounted = true;
-    fetchScheduleD8(COURSE_SUMMARY.duration).then((value) => {
+    fetchScheduleD8(courseSummary.duration).then((value) => {
       if (isMounted && value) {
         setLiveSchedule(value);
       }
@@ -66,7 +67,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplication, onO
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-6">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#c5a47e]/10 border border-[#c5a47e]/30 text-[#f7e7ce] text-xs font-semibold">
               <TrendingUp className="w-3.5 h-3.5 text-[#c5a47e]" />
-              <span>{COURSE_SUMMARY.campus}</span>
+              <span>{courseSummary.campus}</span>
             </div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
               <Zap className="w-3.5 h-3.5" />
@@ -78,13 +79,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplication, onO
           <div className="text-center lg:text-left max-w-4xl mx-auto lg:mx-0">
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15] mb-4">
               <span className="text-gradient-gold block whitespace-pre-line">
-                {COURSE_SUMMARY.title}
+                {courseSummary.title}
               </span>
             </h1>
 
             <div className="p-4 sm:p-5 rounded-2xl bg-[#12141a]/90 border border-[#c5a47e]/20 mb-8 backdrop-blur-md glow-gold shadow-2xl">
               <p className="text-lg sm:text-xl font-bold text-gray-100 leading-snug">
-                {COURSE_SUMMARY.courseTitle}
+                {courseSummary.courseTitle}
               </p>
             </div>
           </div>

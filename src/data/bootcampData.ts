@@ -430,3 +430,24 @@ export const COMPANY_INFO: CompanyInfo = {
   phone: "1800-5027",
   copyright: "Copyright © 2020 한국정보교육원 All Rights Reserved."
 };
+
+export const getPageCourseSummary = (): CourseSummary => {
+  if (typeof window === 'undefined') return COURSE_SUMMARY;
+  const path = window.location.pathname;
+  if (path.includes('cloud.html') && !path.includes('goodmit')) {
+    return {
+      ...COURSE_SUMMARY,
+      title: "AI클라우드\n인프라 & 엔지니어",
+      courseTitle: "KT클라우드 및 NHN Cloud와 함께 완성하는 클라우드 인프라 엔지니어 실무 과정",
+    };
+  }
+  if (path.includes('goodmit-cloud.html')) {
+    return {
+      ...COURSE_SUMMARY,
+      title: "AI솔루션엔지니어\n(선도기업 아카데미)",
+      courseTitle: "HIWARE 및 선도 보안솔루션 기반 클라우드 IT 인프라 보안 엔지니어 양성 과정",
+    };
+  }
+  return COURSE_SUMMARY;
+};
+
