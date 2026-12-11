@@ -21,7 +21,7 @@ export const COURSE_SUMMARY: CourseSummary = {
   schedule: "09:00~17:50 (월-금) ㅣ 6개월과정",
   originalPrice: "9,493,000원",
   discountedPrice: "0 ~ 40만원",
-  stipendNote: "국취제 연계시 최대 80만원 지원"
+  stipendNote: "국취제 연계시 최대 30 ~ 80만원 지원"
 };
 
 export const METRIC_CARDS: MetricCard[] = [

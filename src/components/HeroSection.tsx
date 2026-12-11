@@ -208,7 +208,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplication, onO
                   '소수 정예 25명 밀착 코칭',
                   '100% 오프라인 실무 집중 훈련',
                   '1:1 이력서 첨삭 및 기업 매칭',
-                  '최대 월 80만원 훈련장려금 지급'
+                  '최대 월 30 ~ 80만원 훈련장려금 지급'
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-center gap-2.5 text-xs text-gray-200">
                     <CheckCircle2 className="w-4 h-4 text-[#c5a47e] shrink-0" />

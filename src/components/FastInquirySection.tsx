@@ -119,7 +119,7 @@ export const FastInquirySection: React.FC<FastInquirySectionProps> = () => {
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                     <span className="text-xs sm:text-sm font-bold text-gray-800">
-                      매월 최대 80만원 훈련장려금 수령 대상 여부 안내
+                      매월 최대 30 ~ 80만원 훈련장려금 수령 대상 여부 안내
                     </span>
                   </div>
                   <div className="flex items-start gap-3">
