@@ -23,6 +23,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenApplication, onOpenCalcula
   const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
   const isT3qMobility = currentPath.includes('t3q-mobility.html');
   const isCourseHubPage =
+    currentPath.includes('courses.html') ||
     currentPath.includes('renew_course_unemp/ingcourse.php') ||
     currentPath.includes('ingcourse.html');
 
@@ -68,7 +69,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenApplication, onOpenCalcula
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Logo & Brand Identity */}
         <a
-          href="/renew_course_unemp/ingcourse.php?empkind=unemp"
+          href="/courses.html"
           className="flex items-center gap-2.5 sm:gap-3 group py-1 transition-all"
         >
           <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#161822] border border-[#c5a47e]/35 p-1 flex items-center justify-center shadow-md group-hover:border-[#c5a47e] group-hover:scale-105 transition-all shrink-0">

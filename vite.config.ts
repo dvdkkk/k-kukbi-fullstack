@@ -60,6 +60,7 @@ export default defineConfig(() => {
       rollupOptions: {
         input: {
           main: path.resolve(__dirname, 'index.html'),
+          courses: path.resolve(__dirname, 'courses.html'),
           fullstack: path.resolve(__dirname, 'fullstack.html'),
           cloud: path.resolve(__dirname, 'cloud.html'),
           goodmitCloud: path.resolve(__dirname, 'goodmit-cloud.html'),

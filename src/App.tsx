@@ -45,7 +45,8 @@ export default function App() {
 
   const isCourseHubPage =
     typeof window !== 'undefined' &&
-    (window.location.pathname.includes('renew_course_unemp/ingcourse.php') ||
+    (window.location.pathname.includes('courses.html') ||
+      window.location.pathname.includes('renew_course_unemp/ingcourse.php') ||
       window.location.pathname.includes('ingcourse.html'));
 
   const handleOpenApplication = () => {
