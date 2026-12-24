@@ -6,6 +6,7 @@ import {
   fetchScheduleD8,
   fetchScheduleD9,
   fetchScheduleD10,
+  fetchScheduleD11,
 } from '../../utils/googleSheetSchedule';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '../ScrollReveal';
 import hubHeroCampus from '../../assets/images/hub_hero_campus_1798082497736.jpg';
@@ -108,7 +109,7 @@ const HUB_COURSES: HubCourseItem[] = [
   {
     id: 'mobility',
     index: '04',
-    navLabel: '모빌리티 AI',
+    navLabel: '모빌리티AI',
     filterKey: 'mobility',
     trackMeta: 'K-Digital Training · AI Campus · 티쓰리큐(T3Q)',
     title: T3Q_HERO_SUMMARY.courseTitle,
@@ -132,7 +133,7 @@ const FILTER_OPTIONS: { id: CourseFilter; label: string }[] = [
   { id: 'all', label: '전체 과정' },
   { id: 'dev', label: '개발·AI' },
   { id: 'cloud', label: '클라우드·인프라' },
-  { id: 'mobility', label: '모빌리티 AI' },
+  { id: 'mobility', label: '모빌리티AI' },
 ];
 
 export const CoursesHubPage: React.FC<CoursesHubPageProps> = ({ onOpenApplication }) => {
@@ -151,13 +152,15 @@ export const CoursesHubPage: React.FC<CoursesHubPageProps> = ({ onOpenApplicatio
       fetchScheduleD8(COURSE_SUMMARY.duration),
       fetchScheduleD9('2027.01.18 [6개월 과정]'),
       fetchScheduleD10('2027.01.18 [6개월 과정]'),
-    ]).then(([fullstackVal, cloudVal, goodmitVal]) => {
+      fetchScheduleD11(T3Q_HERO_SUMMARY.period),
+    ]).then(([fullstackVal, cloudVal, goodmitVal, mobilityVal]) => {
       if (!active) return;
       setSchedules((prev) => ({
         ...prev,
         fullstack: fullstackVal || prev.fullstack,
         cloud: cloudVal || prev.cloud,
         goodmit: goodmitVal || prev.goodmit,
+        mobility: mobilityVal || prev.mobility,
       }));
     });
 
@@ -197,7 +200,7 @@ export const CoursesHubPage: React.FC<CoursesHubPageProps> = ({ onOpenApplicatio
               4가지 핵심 트랙을 한눈에
             </h1>
             <p className="mt-5 text-base sm:text-lg text-gray-300 font-medium leading-relaxed max-w-2xl">
-              AI 풀스택 개발부터 하이브리드 클라우드, 선도기업 가상화 아카데미, 모빌리티 AI까지.
+              AI 풀스택 개발부터 하이브리드 클라우드, 선도기업 가상화 아카데미, 모빌리티AI까지.
               자신의 목표 직무와 일정에 맞는 국비지원 과정을 비교하고 바로 살펴보세요.
             </p>
 

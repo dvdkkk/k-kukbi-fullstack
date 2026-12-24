@@ -9,7 +9,7 @@ export const GOOGLE_SHEET_CONFIG = {
   sheetUrl:
     (import.meta.env.VITE_GOOGLE_SHEET_URL as string | undefined) || DEFAULT_GOOGLE_SHEET_URL,
   sheetName: '시트1',
-  localCsvPath: '/assets/aistudio/___________-___________9d3986f2',
+  localCsvPath: '/assets/aistudio/___________-___________bf851444',
 };
 
 /**
@@ -205,5 +205,9 @@ export async function fetchScheduleD9(fallbackValue: string): Promise<string> {
 
 export async function fetchScheduleD10(fallbackValue: string): Promise<string> {
   return fetchScheduleCell('D10', fallbackValue);
+}
+
+export async function fetchScheduleD11(fallbackValue: string): Promise<string> {
+  return fetchScheduleCell('D11', fallbackValue);
 }
 

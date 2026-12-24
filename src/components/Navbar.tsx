@@ -49,7 +49,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenApplication, onOpenCalcula
       active: currentPath.includes('goodmit-cloud.html'),
     },
     {
-      name: '모빌리티 AI',
+      name: '모빌리티AI',
       href: '/t3q-mobility.html',
       active: isT3qMobility,
     },

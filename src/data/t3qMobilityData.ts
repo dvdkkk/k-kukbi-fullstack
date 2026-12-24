@@ -9,7 +9,7 @@ export const T3Q_HERO_SUMMARY = {
   startDday: 'D-60',
   capacityLabel: '모집인원',
   capacity: '20명',
-  periodLabel: '교육기간',
+  periodLabel: '개강일정',
   period: '2027-02-22 ~ 2027-06-17',
   timeLabel: '교육시간',
   time: '09:00~17:50(월-금)',

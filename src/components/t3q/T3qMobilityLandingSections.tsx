@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { T3Q_ALUMNI_EMPLOYMENT } from '../../data/t3qEmploymentData';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '../ScrollReveal';
+import { fetchScheduleD11 } from '../../utils/googleSheetSchedule';
 import {
   T3Q_AI_USE_CASES,
   T3Q_CAREER_SUPPORT_STEPS,
@@ -386,6 +387,19 @@ export const T3qMobilityLandingSections: React.FC<T3qMobilityLandingSectionsProp
   onOpenApplication,
 }) => {
   const [openStepIndex, setOpenStepIndex] = useState<number | null>(0);
+  const [liveSchedule, setLiveSchedule] = useState<string>(T3Q_HERO_SUMMARY.period);
+
+  useEffect(() => {
+    let active = true;
+    fetchScheduleD11(T3Q_HERO_SUMMARY.period).then((value) => {
+      if (active && value) {
+        setLiveSchedule(value);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const marqueeRow1 = T3Q_ALUMNI_EMPLOYMENT.slice(0, 30);
   const marqueeRow2 = T3Q_ALUMNI_EMPLOYMENT.slice(30, 60);
@@ -469,15 +483,15 @@ export const T3qMobilityLandingSections: React.FC<T3qMobilityLandingSectionsProp
               {/* Right Column */}
               <div className="lg:col-span-6 flex flex-col justify-between gap-5">
                 <dl className="space-y-2.5 text-sm">
-                  <div className="flex items-center gap-4">
-                    <dt className="w-20 shrink-0 font-medium text-slate-500 text-xs sm:text-sm">
+                  <div className="flex items-start gap-4">
+                    <dt className="w-20 shrink-0 font-medium text-slate-500 text-xs sm:text-sm pt-0.5">
                       {T3Q_HERO_SUMMARY.periodLabel}
                     </dt>
-                    <dd className="flex items-center gap-1.5 font-bold text-slate-900 tabular-nums">
-                      <span>{T3Q_HERO_SUMMARY.period}</span>
+                    <dd className="flex items-start gap-1.5 font-bold text-slate-900 tabular-nums">
+                      <span className="whitespace-pre-line">{liveSchedule}</span>
                       <span
                         title="개강 및 종료 일정은 내부 운영 사정에 따라 일부 조정될 수 있습니다."
-                        className="inline-flex text-sky-500"
+                        className="inline-flex text-sky-500 pt-0.5 shrink-0"
                       >
                         <Info className="w-3.5 h-3.5" />
                       </span>
@@ -1006,7 +1020,7 @@ export const T3qMobilityLandingSections: React.FC<T3qMobilityLandingSectionsProp
               우선 권장 대상
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight [text-wrap:balance]">
-              기존 개발 역량을 모빌리티 AI 분야로 확장하고 싶은 분
+              기존 개발 역량을 모빌리티AI 분야로 확장하고 싶은 분
             </h2>
           </ScrollReveal>
 
